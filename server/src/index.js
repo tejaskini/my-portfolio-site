@@ -18,6 +18,8 @@ export function createApp() {
   app.use(cookieParser());
   app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d' }));
 
+  app.get('/health', (req, res) => res.json({ status: 'ok' }));
+
   app.use('/api/auth', auth);
   app.use('/api/upload', upload);
 

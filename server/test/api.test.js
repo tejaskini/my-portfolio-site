@@ -19,6 +19,11 @@ before(async () => {
 });
 after(async () => { await mongoose.disconnect(); await mongo.stop(); });
 
+test('health endpoint is public', async () => {
+  const res = await request(app).get('/health').expect(200);
+  assert.deepEqual(res.body, { status: 'ok' });
+});
+
 test('login rejects bad password, accepts good one', async () => {
   await request(app).post('/api/auth/login').send({ email: 'admin@test.dev', password: 'nope' }).expect(401);
   const res = await request(app).post('/api/auth/login').send({ email: 'admin@test.dev', password: 'secret123' }).expect(200);
