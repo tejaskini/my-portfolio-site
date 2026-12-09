@@ -1,0 +1,15 @@
+services:
+  api:
+    build: ./server
+    restart: unless-stopped
+    env_file: .env # MONGO_URI points at MongoDB Atlas
+    volumes: [uploads:/app/uploads]
+
+  web:
+    build: ./client
+    restart: unless-stopped
+    ports: ["${WEB_PORT:-80}:80"]
+    depends_on: [api]
+
+volumes:
+  uploads:
