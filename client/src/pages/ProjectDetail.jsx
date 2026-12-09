@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Code2, ExternalLink } from 'lucide-react';
-import { useApi } from '../api.js';
+import { assetUrl, useApi } from '../api.js';
 import Markdown from '../components/Markdown.jsx';
 
 export default function ProjectDetail() {
@@ -20,7 +20,7 @@ export default function ProjectDetail() {
       <div className="mt-6 flex flex-wrap gap-1.5">
         {p.techStack?.map((t) => <span key={t} className="rounded-md bg-indigo-500/10 px-2 py-0.5 text-sm text-indigo-600 dark:text-indigo-300">{t}</span>)}
       </div>
-      {p.coverImage && <img src={p.coverImage} alt={p.title} className="mt-10 w-full rounded-2xl border border-zinc-200 dark:border-zinc-800" />}
+      {p.coverImage && <img src={assetUrl(p.coverImage)} alt={p.title} className="mt-10 w-full rounded-2xl border border-zinc-200 dark:border-zinc-800" />}
       <Markdown className="mt-10">{p.description}</Markdown>
     </article>
   );

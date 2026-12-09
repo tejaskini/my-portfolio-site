@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Upload } from 'lucide-react';
-import { uploadFile } from '../api.js';
+import { assetUrl, uploadFile } from '../api.js';
 import Markdown from '../components/Markdown.jsx';
 
 // Keeps the raw text so commas/spaces survive typing; parent gets the parsed array.
@@ -71,7 +71,7 @@ export default function Field({ field, value, onChange }) {
       const isImg = value && !value.endsWith('.pdf');
       input = (
         <div className="flex items-center gap-3">
-          {isImg && <img src={value} alt="" className="h-14 w-14 rounded-lg object-cover" />}
+          {isImg && <img src={assetUrl(value)} alt="" className="h-14 w-14 rounded-lg object-cover" />}
           <input className="input" value={value ?? ''} onChange={(e) => onChange(e.target.value)} placeholder="URL or upload →" />
           <label className="btn-ghost shrink-0 cursor-pointer">
             <Upload size={14} />{busy ? 'Uploading…' : 'Upload'}

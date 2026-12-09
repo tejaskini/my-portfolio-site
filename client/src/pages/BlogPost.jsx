@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { fmtDate, useApi } from '../api.js';
+import { assetUrl, fmtDate, useApi } from '../api.js';
 import Markdown from '../components/Markdown.jsx';
 
 export default function BlogPost() {
@@ -14,7 +14,7 @@ export default function BlogPost() {
       <p className="text-sm text-zinc-500">{fmtDate(b.publishedAt, { dateStyle: 'long' })}</p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight">{b.title}</h1>
       <div className="mt-3 flex gap-2">{b.tags?.map((t) => <span key={t} className="text-sm text-indigo-500">#{t}</span>)}</div>
-      {b.coverImage && <img src={b.coverImage} alt="" className="mt-8 w-full rounded-2xl" />}
+      {b.coverImage && <img src={assetUrl(b.coverImage)} alt="" className="mt-8 w-full rounded-2xl" />}
       <Markdown className="mt-10">{b.content}</Markdown>
     </article>
   );

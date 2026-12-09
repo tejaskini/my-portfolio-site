@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BookOpen, Code2, ExternalLink } from 'lucide-react';
+import { assetUrl } from '../api.js';
 import SpotlightCard from './SpotlightCard.jsx';
 
 export default function ProjectCard({ p, index = 0 }) {
@@ -14,7 +15,7 @@ export default function ProjectCard({ p, index = 0 }) {
     >
       <Link to={`/projects/${p.slug}`} className="relative block aspect-video overflow-hidden bg-gradient-to-br from-indigo-600/30 via-violet-600/20 to-fuchsia-600/30">
         {p.coverImage
-          ? <img src={p.coverImage} alt={p.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+          ? <img src={assetUrl(p.coverImage)} alt={p.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
           : <div className="flex h-full items-center justify-center font-display text-6xl font-bold text-white/20 transition duration-700 group-hover:scale-125">{p.title[0]}</div>}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
         <ArrowUpRight className="absolute right-4 top-4 translate-y-2 text-white opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100" />

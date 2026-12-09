@@ -2,6 +2,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
+import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import { pathToFileURL } from 'node:url';
 import auth, { initAdmin, requireAdmin } from './auth.js';
@@ -14,6 +15,15 @@ export function createApp() {
   const app = express();
   app.set('trust proxy', 1); // behind nginx
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'same-site' } }));
+  const allowedOrigins = new Set([
+    process.env.CLIENT_ORIGIN,
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+  ].filter(Boolean));
+  app.use(cors({
+    origin: (origin, callback) => callback(null, Boolean(origin && allowedOrigins.has(origin))),
+    credentials: true,
+  }));
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
   app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d' }));

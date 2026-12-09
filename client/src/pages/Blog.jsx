@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { fmtDate, useApi } from '../api.js';
+import { assetUrl, fmtDate, useApi } from '../api.js';
 import Section from '../components/Section.jsx';
 
 export default function Blog() {
@@ -10,7 +10,7 @@ export default function Blog() {
         <div className="space-y-6">
           {blogs.map((b) => (
             <Link key={b._id} to={`/blog/${b.slug}`} className="card flex flex-col gap-6 transition hover:-translate-y-0.5 sm:flex-row">
-              {b.coverImage && <img src={b.coverImage} alt="" className="h-40 w-full rounded-xl object-cover sm:w-60" />}
+              {b.coverImage && <img src={assetUrl(b.coverImage)} alt="" className="h-40 w-full rounded-xl object-cover sm:w-60" />}
               <div>
                 <p className="text-xs text-zinc-500">{fmtDate(b.publishedAt, { dateStyle: 'medium' })}</p>
                 <h2 className="mt-1 text-xl font-semibold">{b.title}</h2>

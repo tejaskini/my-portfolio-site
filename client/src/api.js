@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, '') || '';
+
+export function assetUrl(url) {
+  return url?.startsWith('/uploads/') ? `${API_BASE_URL}${url}` : url;
+}
+
 export async function api(path, { method = 'GET', body } = {}) {
   const isForm = body instanceof FormData;
-  const res = await fetch('/api' + path, {
+  const res = await fetch(`${API_BASE_URL}/api${path}`, {
     method,
     credentials: 'include',
     headers: body && !isForm ? { 'Content-Type': 'application/json' } : undefined,
@@ -17,7 +23,7 @@ export async function api(path, { method = 'GET', body } = {}) {
 export async function uploadFile(file) {
   const fd = new FormData();
   fd.append('file', file);
-  return (await api('/upload', { method: 'POST', body: fd })).url;
+  return assetUrl((await api('/upload', { method: 'POST', body: fd })).url);
 }
 
 export function useApi(path) {

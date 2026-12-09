@@ -33,7 +33,10 @@ router.post('/login', rateLimit({ windowMs: 15 * 60e3, limit: 10 }), async (req,
   if (!ok) return res.status(401).json({ error: 'Invalid credentials' });
   const token = jwt.sign({ role: 'admin' }, SECRET(), { expiresIn: '7d' });
   res.cookie('token', token, {
-    httpOnly: true, sameSite: 'strict', secure: process.env.COOKIE_SECURE === 'true', maxAge: 7 * 864e5,
+    httpOnly: true,
+    sameSite: process.env.COOKIE_SAME_SITE || 'strict',
+    secure: process.env.COOKIE_SECURE === 'true',
+    maxAge: 7 * 864e5,
   });
   res.json({ ok: true });
 });

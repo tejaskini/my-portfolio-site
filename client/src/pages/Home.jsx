@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowRight, Check, Code2, Download, Globe, Mail, MapPin, Phone, Send, Sparkles } from 'lucide-react';
-import { api, fmtDate, useApi } from '../api.js';
+import { api, assetUrl, fmtDate, useApi } from '../api.js';
 import Section from '../components/Section.jsx';
 import Markdown from '../components/Markdown.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
@@ -88,7 +88,7 @@ function Hero({ profile, skills }) {
         </motion.p>
         {profile.location && <motion.p {...fade(1)} className="mt-3 flex items-center gap-1.5 text-zinc-500"><MapPin size={16} />{profile.location}</motion.p>}
         <motion.div {...fade(1.1)} className="mt-8 flex flex-wrap gap-3">
-          {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="btn-primary !px-5 !py-3"><Download size={16} />Download Resume</a>}
+          {profile.resumeUrl && <a href={assetUrl(profile.resumeUrl)} target="_blank" rel="noreferrer" className="btn-primary !px-5 !py-3"><Download size={16} />Download Resume</a>}
           <a href="#projects" className="btn-ghost !px-5 !py-3">View my work <ArrowRight size={16} /></a>
         </motion.div>
         {socials.length > 0 && (
@@ -110,7 +110,7 @@ function Hero({ profile, skills }) {
         <motion.div animate={{ y: [0, -14, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} className="relative">
           <div className="spin-slow absolute -inset-1.5 rounded-full bg-[conic-gradient(from_0deg,#6366f1,#d946ef,#22d3ee,#6366f1)]" />
           {profile.photoUrl
-            ? <img src={profile.photoUrl} alt={profile.name} className="relative h-64 w-64 rounded-full border-4 border-zinc-50 object-cover md:h-80 md:w-80 dark:border-[#05050a]" />
+            ? <img src={assetUrl(profile.photoUrl)} alt={profile.name} className="relative h-64 w-64 rounded-full border-4 border-zinc-50 object-cover md:h-80 md:w-80 dark:border-[#05050a]" />
             : <div className="relative flex h-64 w-64 items-center justify-center rounded-full border-4 border-zinc-50 bg-gradient-to-br from-indigo-600 to-fuchsia-600 font-display text-8xl font-bold text-white md:h-80 md:w-80 dark:border-[#05050a]">{profile.name?.[0]}</div>}
         </motion.div>
         {chips.map((c, i) => (

@@ -6,6 +6,8 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 
 Object.assign(process.env, {
   ADMIN_EMAIL: 'admin@test.dev', ADMIN_PASSWORD: 'secret123', JWT_SECRET: 'test-secret',
+  CLIENT_ORIGIN: 'https://portfolio.test',
+  COOKIE_SECURE: 'true', COOKIE_SAME_SITE: 'none',
   UPLOAD_DIR: (await import('node:os')).tmpdir() + '/portfolio-test-uploads',
 });
 const { createApp, seed } = await import('../src/index.js');
@@ -24,10 +26,23 @@ test('health endpoint is public', async () => {
   assert.deepEqual(res.body, { status: 'ok' });
 });
 
+test('allows credentialed requests from the configured frontend origin', async () => {
+  const res = await request(app)
+    .options('/api/auth/login')
+    .set('Origin', 'https://portfolio.test')
+    .set('Access-Control-Request-Method', 'POST')
+    .set('Access-Control-Request-Headers', 'content-type')
+    .expect(204);
+  assert.equal(res.headers['access-control-allow-origin'], 'https://portfolio.test');
+  assert.equal(res.headers['access-control-allow-credentials'], 'true');
+});
+
 test('login rejects bad password, accepts good one', async () => {
   await request(app).post('/api/auth/login').send({ email: 'admin@test.dev', password: 'nope' }).expect(401);
   const res = await request(app).post('/api/auth/login').send({ email: 'admin@test.dev', password: 'secret123' }).expect(200);
   cookie = res.headers['set-cookie'];
+  assert.match(cookie[0], /; Secure/i);
+  assert.match(cookie[0], /SameSite=None/i);
   await request(app).get('/api/auth/me').set('Cookie', cookie).expect(200);
 });
 
