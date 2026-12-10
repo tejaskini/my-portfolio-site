@@ -4,6 +4,12 @@ import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 
 const SECRET = () => process.env.JWT_SECRET;
+const authCookieOptions = () => ({
+  httpOnly: true,
+  sameSite: process.env.COOKIE_SAME_SITE || 'strict',
+  secure: process.env.COOKIE_SECURE === 'true',
+  path: '/',
+});
 let adminHash; // hashed once at boot from ADMIN_PASSWORD
 
 export function initAdmin() {
@@ -32,16 +38,11 @@ router.post('/login', rateLimit({ windowMs: 15 * 60e3, limit: 10 }), async (req,
   const ok = email === process.env.ADMIN_EMAIL && typeof password === 'string' && (await bcrypt.compare(password, adminHash));
   if (!ok) return res.status(401).json({ error: 'Invalid credentials' });
   const token = jwt.sign({ role: 'admin' }, SECRET(), { expiresIn: '7d' });
-  res.cookie('token', token, {
-    httpOnly: true,
-    sameSite: process.env.COOKIE_SAME_SITE || 'strict',
-    secure: process.env.COOKIE_SECURE === 'true',
-    maxAge: 7 * 864e5,
-  });
+  res.cookie('token', token, { ...authCookieOptions(), maxAge: 7 * 864e5 });
   res.json({ ok: true });
 });
 
-router.post('/logout', (req, res) => res.clearCookie('token').json({ ok: true }));
+router.post('/logout', (req, res) => res.clearCookie('token', authCookieOptions()).json({ ok: true }));
 router.get('/me', requireAdmin, (req, res) => res.json({ ok: true }));
 
 export default router;

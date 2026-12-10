@@ -17,7 +17,7 @@ export default function AdminLayout() {
   if (auth === null) return null;
   if (!auth) return <Navigate to="/admin/login" replace />;
 
-  const logout = async () => { await api('/auth/logout', { method: 'POST' }); nav('/admin/login'); };
+  const logout = async () => { await api('/auth/logout', { method: 'POST' }); nav('/admin/login', { replace: true }); };
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="border-b border-zinc-200 p-4 md:w-60 md:border-b-0 md:border-r dark:border-zinc-800">

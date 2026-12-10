@@ -46,6 +46,15 @@ test('login rejects bad password, accepts good one', async () => {
   await request(app).get('/api/auth/me').set('Cookie', cookie).expect(200);
 });
 
+test('logout expires the auth cookie with matching cross-site attributes', async () => {
+  const res = await request(app).post('/api/auth/logout').set('Cookie', cookie).expect(200);
+  const clearedCookie = res.headers['set-cookie'][0];
+  assert.match(clearedCookie, /; Secure/i);
+  assert.match(clearedCookie, /SameSite=None/i);
+  assert.match(clearedCookie, /Path=\//i);
+  assert.match(clearedCookie, /Expires=/i);
+});
+
 test('writes require admin', async () => {
   await request(app).post('/api/projects').send({ title: 'X' }).expect(401);
   await request(app).put('/api/profile').send({ name: 'Hacker' }).expect(401);
