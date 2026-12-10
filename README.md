@@ -44,7 +44,7 @@ For a Render deployment with a separate Static Site and API Web Service:
 
 - Set `VITE_API_URL` on the Static Site to the API origin, for example `https://your-api.onrender.com` (do not include `/api`), then redeploy the site.
 - Set `CLIENT_ORIGIN` on the API service to the Static Site's exact origin, such as `https://your-site.onrender.com`.
-- Set `COOKIE_SECURE=true` on the API service. Keep `COOKIE_SAME_SITE=strict` for Render subdomains; use `COOKIE_SAME_SITE=none` only if the frontend and API are on different sites.
+- Set `COOKIE_SECURE=true` and `COOKIE_SAME_SITE=none` on the API service because separate `onrender.com` frontend and API hosts are cross-site. If both services use custom domains under the same site, `COOKIE_SAME_SITE=strict` can be used instead.
 - Verify the API with `curl https://your-api.onrender.com/health`.
 
 The client uses the same-origin `/api` path when `VITE_API_URL` is unset, preserving the Docker and local Vite proxy setup.
