@@ -57,7 +57,7 @@ h1, h2, h3 { font-family: var(--font-display); }
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
 }
-.marquee-track { animation: marquee 35s linear infinite; }
+.marquee-track { animation: marquee 75s linear infinite; }
 .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
 .marquee-wrap { mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
 .spin-slow { animation: spin-slow 8s linear infinite; }
