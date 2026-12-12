@@ -5,7 +5,7 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useApi } from '../api.js';
 
 const links = [
-  ['About', '/#about'], ['Skills', '/#skills'], ['Experience', '/#experience'],
+  ['About', '/#about'], ['Skills', '/#skills'], ['Experience', '/#experience'], ['Certifications', '/#certificates'],
   ['Projects', '/#projects'], ['Blog', '/blog'], ['Contact', '/#contact'],
 ];
 

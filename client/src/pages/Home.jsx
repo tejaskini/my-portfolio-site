@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowRight, Check, Code2, Download, Globe, Mail, MapPin, Phone, Send, Sparkles } from 'lucide-react';
+import { Award, ArrowRight, BookOpen, Briefcase, Check, Code2, Download, ExternalLink, Globe, GraduationCap, Mail, MapPin, Phone, Send, Sparkles } from 'lucide-react';
 import { api, assetUrl, fmtDate, useApi } from '../api.js';
 import Section from '../components/Section.jsx';
 import Markdown from '../components/Markdown.jsx';
@@ -201,6 +201,56 @@ function Timeline({ items }) {
   );
 }
 
+const certificateIcons = {
+  education: GraduationCap,
+  internship: Briefcase,
+  course: BookOpen,
+};
+
+function Certifications({ items }) {
+  const groups = items.reduce((result, item) => {
+    const category = item.category?.trim() || 'Other';
+    if (!result[category]) result[category] = [];
+    result[category].push(item);
+    return result;
+  }, {});
+
+  return (
+    <div className="grid gap-6 md:grid-cols-3">
+      {Object.entries(groups).map(([category, group]) => {
+        const Icon = certificateIcons[category.toLowerCase()] || Award;
+        return (
+          <div key={category}>
+            <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold">
+              <Icon size={20} className="text-violet-500" />{category[0].toUpperCase() + category.slice(1)}
+            </h3>
+            <div className="space-y-4">
+              {group.map((item) => (
+                <SpotlightCard key={item._id} className="!p-5">
+                  <h4 className="font-semibold">{item.title}</h4>
+                  <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{item.issuer}</p>
+                  {item.issueDate && <p className="mt-2 font-mono text-xs text-violet-500">{fmtDate(item.issueDate)}</p>}
+                  {item.description && <Markdown className="mt-3 text-sm">{item.description}</Markdown>}
+                  {item.fileUrl && (
+                    <a href={assetUrl(item.fileUrl)} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm text-violet-500 hover:text-fuchsia-500">
+                      Open certificate file <ExternalLink size={14} />
+                    </a>
+                  )}
+                  {item.credentialUrl && (
+                    <a href={item.credentialUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm text-violet-500 hover:text-fuchsia-500">
+                      Verify credential <ExternalLink size={14} />
+                    </a>
+                  )}
+                </SpotlightCard>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function Contact({ profile }) {
   const [form, setForm] = useState({ name: '', email: '', body: '' });
   const [status, setStatus] = useState(null);
@@ -248,6 +298,7 @@ export default function Home() {
   const profile = useOutletContext();
   const skills = useApi('/skills').data;
   const experience = useApi('/experience').data;
+  const certificates = useApi('/certificates').data;
   const projects = useApi('/projects').data;
   const blogs = useApi('/blogs').data;
   if (!profile) {
@@ -265,13 +316,14 @@ export default function Home() {
       )}
       {skills?.length > 0 && <Section id="skills" eyebrow="02 · Skills" title="My Toolbox" subtitle="Technologies I use to bring ideas to life"><Skills skills={skills} /></Section>}
       {experience?.length > 0 && <Section id="experience" eyebrow="03 · Experience" title="Where I've Worked"><Timeline items={experience} /></Section>}
+      {certificates?.length > 0 && <Section id="certificates" eyebrow="04 · Education & Certificates" title="Learning & Credentials"><Certifications items={certificates} /></Section>}
       {projects?.length > 0 && (
-        <Section id="projects" eyebrow="04 · Projects" title="Things I've Built" subtitle="Hover a card — click Explain for the full story">
+        <Section id="projects" eyebrow="05 · Projects" title="Things I've Built" subtitle="Hover a card — click Explain for the full story">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{projects.map((p, i) => <ProjectCard key={p._id} p={p} index={i} />)}</div>
         </Section>
       )}
       {blogs?.length > 0 && (
-        <Section id="blog" eyebrow="05 · Writing" title="Latest Posts">
+        <Section id="blog" eyebrow="06 · Writing" title="Latest Posts">
           <div className="grid gap-6 md:grid-cols-3">
             {blogs.slice(0, 3).map((b, i) => (
               <SpotlightCard key={b._id} className="group" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
@@ -287,7 +339,7 @@ export default function Home() {
           <Link to="/blog" className="btn-ghost mt-8">All posts <ArrowRight size={14} /></Link>
         </Section>
       )}
-      <Section id="contact" eyebrow="06 · Contact" title="Let's Work Together"><Contact profile={profile} /></Section>
+      <Section id="contact" eyebrow="07 · Contact" title="Let's Work Together"><Contact profile={profile} /></Section>
     </>
   );
 }

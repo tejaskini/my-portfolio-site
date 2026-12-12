@@ -80,6 +80,28 @@ test('draft blogs hidden from public, visible to admin', async () => {
   assert.ok(live.body.publishedAt);
 });
 
+test('certificates are public and managed by admins', async () => {
+  const certificate = {
+    title: 'Frontend Development',
+    category: 'Community Workshop',
+    issuer: 'Learning Institute',
+    issueDate: '2025-01-15',
+    credentialUrl: 'https://example.com/certificate',
+  };
+  await request(app).post('/api/certificates').send(certificate).expect(401);
+  const created = await request(app).post('/api/certificates').set('Cookie', cookie).send(certificate).expect(201);
+  assert.equal(created.body.category, 'Community Workshop');
+
+  const publicItems = await request(app).get('/api/certificates').expect(200);
+  assert.ok(publicItems.body.some((item) => item._id === created.body._id));
+
+  await request(app).post('/api/certificates').set('Cookie', cookie)
+    .send({ title: 'Missing category', issuer: 'Learning Institute' }).expect(400);
+  await request(app).put(`/api/certificates/${created.body._id}`).set('Cookie', cookie)
+    .send({ category: 'Custom Professional Training' }).expect(200);
+  await request(app).delete(`/api/certificates/${created.body._id}`).set('Cookie', cookie).expect(204);
+});
+
 test('contact form: validates, stores, admin can read', async () => {
   await request(app).post('/api/messages').send({ name: 'A', email: 'bad', body: 'hi' }).expect(400);
   await request(app).post('/api/messages').send({ name: 'A', email: 'a@b.co', body: 'hi' }).expect(201);

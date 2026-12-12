@@ -36,6 +36,19 @@ export const collections = {
       { name: 'order', label: 'Order', type: 'number' },
     ],
   },
+  certificates: {
+    title: 'Certificates',
+    fields: [
+      { name: 'title', label: 'Title', required: true, list: true },
+      { name: 'category', label: 'Type / category (enter any value)', required: true, list: true },
+      { name: 'issuer', label: 'School, company, or provider', required: true, list: true },
+      { name: 'issueDate', label: 'Date', type: 'date', list: true },
+      { name: 'fileUrl', label: 'Certificate file (PDF or image)', type: 'file', accept: 'image/*,application/pdf' },
+      { name: 'credentialUrl', label: 'Certificate or verification URL', type: 'url' },
+      { name: 'description', label: 'Description', type: 'textarea' },
+      { name: 'order', label: 'Display order', type: 'number' },
+    ],
+  },
   blogs: {
     title: 'Blog',
     fields: [

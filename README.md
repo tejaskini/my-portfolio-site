@@ -24,6 +24,7 @@ In Atlas, open **Network Access** and allow your server's IP address (or `0.0.0.
 | Projects | Title, summary, tech stack, **Live Demo** URL, **Source** URL, cover image, **Explain** write-up (Markdown) |
 | Experience | Role, company, dates (an empty end date shows as "Present"), description |
 | Skills | Name, category, level 1–5 |
+| Certificates | Certificates in any user-defined category, with provider, date, uploaded file, and verification URL |
 | Blog | Markdown posts. Drafts stay hidden until you tick **Published** |
 | Messages | Contact form inbox |
 

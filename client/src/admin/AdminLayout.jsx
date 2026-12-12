@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useNavigate } from 'react-router-dom';
-import { Briefcase, FileText, FolderGit2, Inbox, LogOut, User, Wrench } from 'lucide-react';
+import { Award, Briefcase, FileText, FolderGit2, Inbox, LogOut, User, Wrench } from 'lucide-react';
 import { api, useApi } from '../api.js';
 
 const items = [
   ['', 'Profile', User], ['projects', 'Projects', FolderGit2], ['experience', 'Experience', Briefcase],
-  ['skills', 'Skills', Wrench], ['blogs', 'Blog', FileText], ['messages', 'Messages', Inbox],
+  ['skills', 'Skills', Wrench], ['certificates', 'Certificates', Award], ['blogs', 'Blog', FileText], ['messages', 'Messages', Inbox],
 ];
 
 export default function AdminLayout() {

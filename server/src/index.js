@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import auth, { initAdmin, requireAdmin } from './auth.js';
 import crud from './crud.js';
 import upload, { UPLOAD_DIR } from './upload.js';
-import { Profile, Project, Experience, Skill, Blog, Message } from './models.js';
+import { Profile, Project, Experience, Skill, Certificate, Blog, Message } from './models.js';
 
 export function createApp() {
   initAdmin();
@@ -42,6 +42,7 @@ export function createApp() {
   app.use('/api/projects', crud(Project));
   app.use('/api/experience', crud(Experience, { sort: { order: 1, startDate: -1 } }));
   app.use('/api/skills', crud(Skill, { sort: { category: 1, order: 1 } }));
+  app.use('/api/certificates', crud(Certificate, { sort: { order: 1, issueDate: -1, createdAt: -1 } }));
   app.use('/api/blogs', crud(Blog, { sort: { publishedAt: -1, createdAt: -1 }, publicFilter: { published: true } }));
 
   app.post('/api/messages', rateLimit({ windowMs: 60 * 60e3, limit: 5 }), async (req, res) => {
